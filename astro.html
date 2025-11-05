@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astro Vibe Matcher (3-Page Personality Guide)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Groovy Bubble Font: Sniglet -->
+    <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base Styles: Barbie Pinkcore Theme */
+        body {
+            font-family: 'Sniglet', cursive; 
+            /* Hot Pink Gradient Background */
+            background: linear-gradient(180deg, #fce7f3 0%, #fbcfe8 100%);
+            color: #4c1d95; /* Deep Purple/Fuchsia Text */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        /* Main Groovy Font Class */
+        .groovy-font {
+            font-family: 'Sniglet', cursive;
+            font-weight: 800;
+        }
+
+        /* Sticker Font Effect for Header */
+        .sticker-header {
+            font-family: 'Sniglet', cursive;
+            font-weight: 800;
+            /* Pink Fill (Tailwind Pink-600) with thick black outline/shadow */
+            color: #db2777; 
+            text-shadow: 
+                -2px -2px 0 #000,  
+                2px -2px 0 #000,
+                -2px 2px 0 #000,
+                2px 2px 0 #000,
+                5px 5px 0 #f0abfc; /* Optional secondary shadow (Purple/Lavender) */
+            line-height: 0.9;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* Glitter/Glossy Ball CSS */
+        .pink-ball {
+            width: 280px;
+            height: 280px;
+            /* Bubbly Pink Gradient */
+            background: radial-gradient(circle at 70% 30%, #fff 0%, #f9a8d4 50%, #ec4899 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 40px #f05e94, 
+                inset 0 0 30px rgba(255, 255, 255, 0.7), 
+                0 15px 30px rgba(0, 0, 0, 0.3); 
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .pink-ball:hover {
+            box-shadow: 
+                0 0 60px #e04481, 
+                inset 0 0 40px rgba(255, 255, 255, 0.9),
+                0 20px 40px rgba(0, 0, 0, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Stand/Base of the Ball */
+        .ball-stand {
+            width: 180px;
+            height: 60px;
+            /* Glossy Purple Stand */
+            background: linear-gradient(to top, #7e22ce, #9333ea); 
+            border-radius: 0 0 30px 30px;
+            box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.5);
+            margin-top: -10px; 
+            border-top: 5px solid #f97316; /* Orange accent */
+        }
+        
+        /* Result Text Style (inside the ball) */
+        #resultContainer {
+            color: #4c1d95; /* Deep Purple Text */
+            text-shadow: 0 0 5px #fef08a; /* Soft Yellow Glow */
+            z-index: 2;
+        }
+
+        /* Select Input Style */
+        .astro-select {
+            font-family: 'Sniglet', cursive;
+            background-color: #fce7f3; /* Light pink background */
+            border-color: #ec4899; /* Pink border */
+            color: #4c1d95; /* Purple text */
+            transition: all 0.3s ease;
+        }
+        /* Fix visibility of options in the select box */
+        .astro-select option {
+            background-color: white; /* Ensure options are white for better contrast */
+            color: #4c1d95; /* Dark text for options */
+        }
+
+        .astro-select:focus {
+            ring: 4px;
+            ring-color: #f9a8d4; /* Lighter pink ring */
+        }
+
+        /* Button Glow for Start */
+        .start-button {
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.7); /* Pink glow */
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 15px rgba(236, 72, 153, 0.7);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 25px rgba(236, 72, 153, 1);
+            }
+        }
+        
+        /* Active Navigation Button Style */
+        .nav-active {
+            background-color: #db2777 !important; /* Deeper Pink/Purple */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="appContainer" class="w-full max-w-lg flex flex-col items-center">
+
+        <!-- ===== PAGE 1: SPLASH/START SCREEN (Initial View) ===== -->
+        <div id="splashScreen" class="w-full flex flex-col items-center text-center p-8">
+             <div class="mb-12">
+                <h1 class="text-6xl md:text-8xl font-extrabold text-pink-700 sticker-header">
+                    ASTRO
+                </h1>
+                <h1 class="text-6xl md:text-8xl font-extrabold text-pink-700 sticker-header">
+                    VIBE
+                </h1>
+                 <h1 class="text-6xl md:text-8xl font-extrabold text-pink-700 sticker-header">
+                    MATCHER
+                </h1>
+            </div>
+            
+            <p class="text-xl md:text-2xl font-semibold mb-10 text-purple-700 groovy-font">
+                Huwag na mag-isip, mag-vibe na!
+            </p>
+
+            <button onclick="changePage('compatibilityScreen')" class="start-button px-12 py-5 text-2xl font-extrabold bg-pink-500 text-white rounded-full hover:bg-pink-600 transition shadow-lg groovy-font">
+                START ANG ASTRO VIBE! ✨
+            </button>
+        </div>
+
+
+        <!-- ===== NAVIGATION BAR (Visible on Page 2 and 3) ===== -->
+        <div id="navBar" class="w-full mb-6 mt-4 p-2 bg-purple-200/50 backdrop-blur-sm rounded-xl shadow-inner hidden">
+            <div class="flex justify-center space-x-4">
+                <button onclick="changePage('compatibilityScreen')" class="px-4 py-2 text-md font-bold rounded-lg transition-colors groovy-font bg-pink-400 text-white hover:bg-pink-500" id="navCompatibility">
+                    💖 Compatibility
+                </button>
+                <button onclick="changePage('personalityScreen')" class="px-4 py-2 text-md font-bold rounded-lg transition-colors groovy-font bg-purple-400 text-white hover:bg-purple-500" id="navPersonality">
+                    🔮 Personality Guide
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ===== PAGE 2: COMPATIBILITY CHECKER (Hidden initially) ===== -->
+        <div id="compatibilityScreen" class="w-full flex flex-col items-center hidden">
+
+             <!-- Header (Smaller for the main screen) -->
+            <h1 class="text-4xl md:text-5xl font-extrabold text-pink-700 sticker-header text-center mb-8">
+                COMPATIBILITY CHECKER
+            </h1>
+
+            <!-- Selection Area -->
+            <div class="w-full text-center">
+                <h2 class="text-2xl font-semibold mb-6 text-pink-600 groovy-font">
+                    Choose Your Vibe Match:
+                </h2>
+                <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4 mb-8">
+                    
+                    <div class="flex-1">
+                        <label for="sign1" class="block text-lg font-bold mb-2 text-purple-600">Ako ay (Sign 1):</label>
+                        <select id="sign1" class="astro-select w-full p-3 rounded-xl border-2 shadow-md">
+                            <option value="" disabled>Pumili ng Sign 1...</option>
+                        </select>
+                    </div>
+
+                    <div class="flex-1">
+                        <label for="sign2" class="block text-lg font-bold mb-2 text-purple-600">Check sa (Sign 2):</label>
+                        <select id="sign2" class="astro-select w-full p-3 rounded-xl border-2 shadow-md">
+                            <option value="" disabled>Pumili ng Sign 2...</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Crystal Ball Area -->
+            <div id="resultPage" class="w-full flex flex-col items-center mt-6">
+                
+                <p id="clickPrompt" class="text-xl text-pink-500 mb-6 groovy-font animate-pulse">
+                    Click ang Bola para sa Vibe Match! 💖
+                </p>
+
+                <div class="flex flex-col items-center">
+                    <div id="crystalBall" class="pink-ball" onclick="checkCompatibility()">
+                        
+                        <div id="resultContainer" class="text-center p-4 groovy-font flex flex-col items-center">
+                            <span id="compatibilityLevel" class="text-3xl font-extrabold">✨ Astrologo ✨</span>
+                            <span id="compatibilityMessage" class="text-lg mt-2 px-2">Pumili ng 2 signs!</span>
+                        </div>
+
+                    </div>
+                    <div class="ball-stand"></div>
+                </div>
+                
+                <p id="errorMessage" class="text-red-500 mt-6 font-bold groovy-font hidden"></p>
+            </div>
+        </div>
+
+
+        <!-- ===== PAGE 3: PERSONALITY GUIDE (Hidden initially) ===== -->
+        <div id="personalityScreen" class="w-full flex flex-col items-center hidden">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-pink-700 sticker-header text-center mb-8">
+                PERSONALITY GUIDE
+            </h1>
+            
+            <div class="w-full text-center mb-6">
+                <label for="signGuide" class="block text-lg font-bold mb-2 text-purple-600">Piliin ang Sign na Gusto Mong Makita:</label>
+                <select id="signGuide" class="astro-select w-full max-w-sm p-3 rounded-xl border-2 shadow-md" onchange="displayPersonality(this.value)">
+                    <option value="" disabled selected>Pumili ng Zodiac Sign...</option>
+                    <!-- Options populated by JS -->
+                </select>
+            </div>
+
+            <!-- Personality Result Card -->
+            <div id="personalityResult" class="w-full bg-white p-6 rounded-2xl shadow-xl border-4 border-pink-400 hidden">
+                <h2 id="guideSignName" class="text-4xl text-purple-700 mb-4 text-center groovy-font"></h2>
+                
+                <!-- General Persona -->
+                <div class="mb-6 p-4 rounded-xl bg-pink-100 border border-pink-300">
+                    <h3 class="text-xl font-bold text-pink-600 mb-2 flex items-center">
+                        <span class="mr-2">🧑‍🤝‍🧑</span> Persona:
+                    </h3>
+                    <p id="guidePersona" class="text-purple-800 text-lg font-normal font-sans"></p>
+                </div>
+                
+                <!-- Love Life / Toxic Traits -->
+                <div class="p-4 rounded-xl bg-purple-100 border border-purple-300">
+                    <h3 class="text-xl font-bold text-purple-600 mb-2 flex items-center">
+                        <span class="mr-2">💔</span> Sa Pag-ibig (Love Vibe):
+                    </h3>
+                    <p id="guideLoveVibe" class="text-pink-800 text-lg font-normal font-sans"></p>
+                </div>
+            </div>
+            
+            <p id="guideHint" class="text-xl text-pink-500 mt-6 groovy-font">Pumili ng sign para malaman ang kanilang vibes!</p>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Logic -->
+    <script type="module">
+        // Import necessary Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- GLOBAL VARIABLES AND STATE (Static Data) ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // Static Zodiac Sign Data
+        const zodiacSigns = [
+            { key: 'Aries', label: 'Aries 🐏', element: 'Fire' },
+            { key: 'Taurus', label: 'Toro ♉️', element: 'Earth' },
+            { key: 'Gemini', label: 'Gemini ♊️', element: 'Air' },
+            { key: 'Cancer', label: 'Kanser ♋️', element: 'Water' },
+            { key: 'Leo', label: 'Leo ♌️', element: 'Fire' },
+            { key: 'Virgo', label: 'Virgo ♍️', element: 'Earth' },
+            { key: 'Libra', label: 'Libra ♎️', element: 'Air' },
+            { key: 'Scorpio', label: 'Scorpio ♏️', element: 'Water' },
+            { key: 'Sagittarius', label: 'Sagittarius ♐️', element: 'Fire' },
+            { key: 'Capricorn', label: 'Kaprikorn ♑️', element: 'Earth' },
+            { key: 'Aquarius', label: 'Aquarius ♒️', element: 'Air' },
+            { key: 'Pisces', label: 'Pisces ♓️', element: 'Water' }
+        ];
+
+        // Personality Data (New Data for Page 3)
+        const personalityData = {
+            'Aries': {
+                persona: 'Ang Aries ay ang ultimate boss! Sila ay matapang, puno ng energy, at gusto laging nauuna. Leader type, pero minsan ay mainitin ang ulo at impulsive.',
+                loveVibe: 'Sila ay **fiercely loyal at protective**. Sobrang tapang magmahal, pero madaling mag-sawa. Ang **toxic trait** nila ay pagiging masyadong demanding at gusto laging tama sila sa relationship.'
+            },
+            'Taurus': {
+                persona: 'Ang Taurus ay chill lang, pero super solid. Mahal nila ang comfort, masarap na pagkain, at luxury. Practical sila, pero matigas ang ulo (stubborn).',
+                loveVibe: 'Sila ang **forever type**. Once na nag-commit, handa silang mag-stay for life. Ang **toxic trait** nila ay ang pagiging sobrang seloso/selosa at possessive dahil gusto nilang sigurado ang lahat.'
+            },
+            'Gemini': {
+                persona: 'Ang Gemini ay social butterfly! Matalino, mabilis mag-isip, at mahilig makipag-chismisan. Pero dahil "dalawa" sila, minsan ay moody at hindi mo alam kung alin ang totoo nilang personality.',
+                loveVibe: 'Madali silang mainip, kaya gusto nila ng interesting at mentally stimulating na partner. Ang **toxic trait** nila ay ang **ghosting** o pag-iwas sa seryosong usapan; mabilis silang magpalit ng feelings.'
+            },
+            'Cancer': {
+                persona: 'Ang Cancer ay ang pinaka-emotional at protective na sign. Family-oriented sila at love na love ang bahay. Caring, pero masyadong sensitive at moody (parang crab na lumalabas at nagtatago).',
+                loveVibe: 'Sila ay **nurturing at romantic**. Gagawin nila ang lahat para sa jowa nila. Ang **toxic trait** nila ay ang pagiging manipulative o emotional blackmail kapag may problema, dahil takot silang iwanan.'
+            },
+            'Leo': {
+                persona: 'Ang Leo ay ang Hari/Reyna! Confident, generous, at gusto laging nasa spotlight. Sila ang taga-buo ng party, pero minsan ay masyadong mayabang at kailangan laging pinupuri.',
+                loveVibe: 'Sila ay **passionate at dramatic**. Ibibigay nila ang best love life na maibibigay nila. Ang **toxic trait** nila ay ang **pag-o-overreact** sa maliit na bagay at gusto laging sila ang bida sa relationship.'
+            },
+            'Virgo': {
+                persona: 'Ang Virgo ay organized, perfectionist, at health-conscious. Gusto nila laging may purpose at matulungin. Ang downside? Minsan masyado silang kritikal sa sarili at sa iba.',
+                loveVibe: 'Sila ay **dedicated at stable**. Iintindihin nila ang lahat ng detalye sa buhay mo. Ang **toxic trait** nila ay ang pagiging masyadong kritikal sa partner, at minsan ay **overthinking** sa lahat ng bagay.'
+            },
+            'Libra': {
+                persona: 'Ang Libra ay ang sign ng harmony at balance. Charming, friendly, at magaling sa debate. Pero sobrang indecisive, kaya ang tagal nilang pumili ng kakainin o jowa.',
+                loveVibe: 'Sila ay **sweet at very fair**. Gusto nila laging peaceful ang relationship. Ang **toxic trait** nila ay ang **pag-iwas sa confrontation**—mas gusto nilang magpanggap na okay lang kesa mag-away, na nakaka-sira sa huli.'
+            },
+            'Scorpio': {
+                persona: 'Ang Scorpio ay mysterious, intense, at powerful. Deep thinkers sila at hindi madaling makuha ang tiwala. Sila ang pinaka-loyal, pero ang pinaka-dangerous na kaaway.',
+                loveVibe: 'Sila ay **all or nothing**. Passionate at intense ang pag-ibig nila. Ang **toxic trait** nila ay ang **revenge** at pagiging masyadong controlling. Kung may nagawa kang mali, hindi nila ito makakalimutan.'
+            },
+            'Sagittarius': {
+                persona: 'Ang Sagittarius ay adventurer! Optimistic, mahilig mag-travel, at ayaw sa commitment. Straight-forward sila magsalita (walang filter), kaya minsan ay nakaka-sakit.',
+                loveVibe: 'Sila ay **fun at free-spirited**. Bibigyan ka nila ng space at excitement. Ang **toxic trait** nila ay ang **commitment issues** at pagiging masyadong blunt, kaya minsan ay masakit silang magsalita.'
+            },
+            'Capricorn': {
+                persona: 'Ang Capricorn ay ang business person ng zodiac. Hardworking, ambitious, at disiplinado. Gusto laging may plano at mayaman. Minsan masyado silang workaholic at seryoso.',
+                loveVibe: 'Sila ay **stable at loyal**. Pag nagpakasal sayo, sigurado kang may retirement plan na kayo. Ang **toxic trait** nila ay ang pag-prioritize sa work kesa sa relationship, at **pagiging cold** sa emotions.'
+            },
+            'Aquarius': {
+                persona: 'Ang Aquarius ay ang eccentric genius. Innovative, independent, at laging may kakaibang idea. Pinoprotektahan nila ang buong mundo, pero minsan ay nalilimutan ang feelings ng tao malapit sa kanila.',
+                loveVibe: 'Sila ay **cerebral at supportive**. Gusto nila ng partner na kaibigan din nila. Ang **toxic trait** nila ay ang **emotional detachment**—para sa kanila, masyadong illogical ang feelings, kaya nahihirapan silang magpakita ng true emotion.'
+            },
+            'Pisces': {
+                persona: 'Ang Pisces ay ang dreamer at artist. Sobrang sensitive, creative, at compassionate. Lagi silang tumatakas sa reality (daydreaming) at mabilis silang ma-absorb ang energy ng iba.',
+                loveVibe: 'Sila ay **hopeless romantic**. Gagawin nila ang love story ninyo na parang movie. Ang **toxic trait** nila ay ang **pagiging martyr** at pagkalito sa reality. Minsan, nagde-depend sila masyado sa partner para maging okay.'
+            }
+        };
+
+        // Compatibility Messages (Existing Data)
+        const compatibilityMessages = {
+            'Aries-Leo': { level: 'Excellent Match 💖🔥', message: 'Dalawang Fire signs! Mag-ingat sa sunog, pero enjoy sa passion! Perfect for high-energy dates.' },
+            'Taurus-Virgo': { level: 'Soulmates 🌿✨', message: 'Earth meets Earth. Practical, loyal, at love na love ang Netflix at comfort food. Stable at chill!' },
+            'Gemini-Libra': { level: 'Excellent Match 💬💕', message: 'Air signs unite! Walang katapusang chika, usap, at intellectual games. Never boring!' },
+            'Cancer-Scorpio': { level: 'Twin Flames 💧🔮', message: 'Water signs! Deep, intuitive, at intensely emotional. Mag-jowa na pang-lifetime. Pwede mag-iyakan at magtawanan!' },
+            'Leo-Aquarius': { level: 'Frenemies 👑🌀', message: 'Opposites attract! Leo gusto ang spotlight, Aquarius gusto ang space. Challenging, pero kapag nag-click, epic!' },
+            'Virgo-Pisces': { level: 'Perfect Balance 🧘‍♀️💫', message: 'Ang Virgo, magulo ang isip; ang Pisces, dreamy. Nagba-balance sila sa isa\'t isa. Yin at Yang!' },
+            'Libra-Aries': { level: 'Opposite Attraction ⚖️⚔️', message: 'Libra gusto ng kapayapaan, Aries gusto ng away (sa good way). High tension, high reward!' },
+            'Scorpio-Capricorn': { level: 'Power Couple 🔱💰', message: 'Focused, determined, at mayayaman! Hindi sila naglalaro. Serious relationship goals!' },
+            'Sagittarius-Gemini': { level: 'Party People 🎉✈️', message: 'Air at Fire! Gusto nila ng adventure at freedom. Hindi sila magsasawa sa isa\'t isa.' },
+            'Capricorn-Cancer': { level: 'Love Story 🏠💖', message: 'Capricorn nagtrabaho, Cancer nag-aalaga. Classic at comforting na love story. Pamilya goals!' },
+            'Aquarius-Taurus': { level: 'Future/Past Clash 🛸🕰️', message: 'Aquarius sa future, Taurus sa present. Kailangan mag-adjust, pero pwede magturohan. Hard work, high reward.' },
+            'Pisces-Leo': { level: 'Dreamy Drama 🎭☁️', message: 'Leo gusto ng praise, Pisces gusto ng feeling. Pwede maging romantic, pero magulo ang emotions. Need communication!' },
+            
+            // General Element Compatibility Fallback 
+            'Fire-Fire': { level: 'Hot, Hot, Hot 🔥🔥', message: 'Two Fire signs! Puno ng adventure at passion, pero mag-ingat baka masunog ang feelings! Kailangan ng space.' },
+            'Fire-Air': { level: 'Great Spark! 🌬️🔥', message: 'Perfect combination! Ang Air nagbibigay ng excitement sa Fire. Sobrang saya at interesting ang dates ninyo.' },
+            'Fire-Water': { level: 'Steam & Tension 💥💧', message: 'Challenging. Ang Water pinapatay ang Fire, o kaya naman, ginagawa itong steam! Kailangan ng extra patience.' },
+            'Fire-Earth': { level: 'Rocky Road 🧱🔥', message: 'Mabigat ang Earth para sa Fire, at Fire naman ay impulsive. Kailangan ng mutual respect sa differences.' },
+            
+            'Earth-Earth': { level: 'Solid at Loyal 🌳🔒', message: 'Stable, reliable, at sobrang chill. Sigurado ang future ninyo, at walang biglaang pagbabago!' },
+            'Earth-Water': { level: 'Fertile Ground 🌱💧', message: 'Best match! Ang Water nourishes ang Earth. Supportive at emotionally deep ang bond ninyo.' },
+            'Earth-Air': { level: 'Challenging Wind 🌪️🧱', message: 'Ang Air ay masyadong magulo para sa stable Earth. Kailangan ng Earth ang certainty, hindi chika lang.' },
+            
+            'Air-Air': { level: 'Mind Games 💭💡', message: 'Intellectual connection! Walang katapusang chika at ideas. Minsan lang, kailangan niyo ring mag-connect sa real world!' },
+            'Air-Water': { level: 'Hazy Confusion 🌫️🌊', message: 'Medyo mahirap intindihin. Ang Water ay masyadong emotional para sa Air. Need ng Water ng feelings, hindi lang words.' },
+            
+            'Water-Water': { level: 'Emotional Ocean 🌊💙', message: 'Deep at intuitive. Napaka-romantic, pero mag-ingat sa drama! Sobrang intense ang feelings, kailangan ng grounding.' },
+        };
+
+
+        // --- ELEMENT SELECTORS ---
+        const splashScreen = document.getElementById('splashScreen');
+        const compatibilityScreen = document.getElementById('compatibilityScreen');
+        const personalityScreen = document.getElementById('personalityScreen');
+        const navBar = document.getElementById('navBar');
+        const navCompatibility = document.getElementById('navCompatibility');
+        const navPersonality = document.getElementById('navPersonality');
+
+        // Compatibility Selectors
+        const sign1Select = document.getElementById('sign1');
+        const sign2Select = document.getElementById('sign2');
+        const crystalBall = document.getElementById('crystalBall');
+        const compatibilityLevel = document.getElementById('compatibilityLevel');
+        const compatibilityMessage = document.getElementById('compatibilityMessage');
+        const errorMessageElement = document.getElementById('errorMessage');
+        const clickPrompt = document.getElementById('clickPrompt');
+        
+        // Personality Selectors
+        const signGuideSelect = document.getElementById('signGuide');
+        const personalityResult = document.getElementById('personalityResult');
+        const guideSignName = document.getElementById('guideSignName');
+        const guidePersona = document.getElementById('guidePersona');
+        const guideLoveVibe = document.getElementById('guideLoveVibe');
+        const guideHint = document.getElementById('guideHint');
+
+        let currentPage = 'splashScreen'; // State variable to track the current page
+
+        // --- FIREBASE INITIALIZATION AND AUTHENTICATION ---
+        async function initFirebase() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                getFirestore(app); 
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                
+                // CRUCIAL: Call setupSignSelects() after successful initialization/auth to populate the dropdowns
+                setupSignSelects();
+                
+            } catch (error) {
+                console.error("Firebase Initialization/Auth Error:", error);
+                errorMessageElement.textContent = `❌ Error: Hindi nag-load ang Sparkle. (${error.message})`;
+                errorMessageElement.classList.remove('hidden');
+            }
+        }
+        
+        // --- UI / LOGIC FUNCTIONS ---
+        
+        // Universal Page Changer
+        window.changePage = function(targetPage) {
+            // Hide all pages and navigation
+            splashScreen.classList.add('hidden');
+            compatibilityScreen.classList.add('hidden');
+            personalityScreen.classList.add('hidden');
+            
+            // Remove active state from all nav buttons
+            navCompatibility.classList.remove('nav-active');
+            navPersonality.classList.remove('nav-active');
+            
+            // Show the target page
+            if (targetPage === 'compatibilityScreen') {
+                compatibilityScreen.classList.remove('hidden');
+                navBar.classList.remove('hidden');
+                navCompatibility.classList.add('nav-active');
+                
+            } else if (targetPage === 'personalityScreen') {
+                personalityScreen.classList.remove('hidden');
+                navBar.classList.remove('hidden');
+                navPersonality.classList.add('nav-active');
+
+            } else {
+                // 'splashScreen'
+                splashScreen.classList.remove('hidden');
+                navBar.classList.add('hidden');
+            }
+            
+            currentPage = targetPage;
+        }
+
+        // Populate the dropdowns with zodiac signs
+        function setupSignSelects() {
+            // Get references again (just in case)
+            const sign1Select = document.getElementById('sign1');
+            const sign2Select = document.getElementById('sign2');
+            const signGuideSelect = document.getElementById('signGuide');
+
+            // Clear existing options (except the disabled placeholder)
+            sign1Select.innerHTML = '<option value="" disabled selected>Pumili ng Sign 1...</option>';
+            sign2Select.innerHTML = '<option value="" disabled selected>Pumili ng Sign 2...</option>';
+            signGuideSelect.innerHTML = '<option value="" disabled selected>Pumili ng Zodiac Sign...</option>';
+
+
+            zodiacSigns.forEach(sign => {
+                const option1 = new Option(sign.label, sign.key);
+                const option2 = new Option(sign.label, sign.key);
+                const optionGuide = new Option(sign.label, sign.key);
+
+                // Add to the select elements
+                sign1Select.add(option1.cloneNode(true));
+                sign2Select.add(option2.cloneNode(true));
+                signGuideSelect.add(optionGuide.cloneNode(true));
+            });
+
+             // Set a default sign for better UX (e.g., Aries and Libra)
+             // NOTE: We only set default value if the disabled option is not present (or we remove the 'selected' from disabled)
+             // For now, we rely on the disabled 'Pumili ng...' being selected initially.
+             // If we wanted to preset, we would do:
+             // sign1Select.value = zodiacSigns[0].key; 
+        }
+
+        // Compatibility Checker Logic (Page 2)
+        window.checkCompatibility = function() {
+            const sign1Key = sign1Select.value;
+            const sign2Key = sign2Select.value;
+
+            errorMessageElement.classList.add('hidden');
+            
+            if (!sign1Key || !sign2Key) {
+                errorMessageElement.textContent = 'Pumili ng dalawang signs para mag-sparkle! ✨';
+                errorMessageElement.classList.remove('hidden');
+                compatibilityLevel.textContent = 'HINT';
+                compatibilityMessage.textContent = 'Pumili ng 2 signs!';
+                return;
+            }
+
+            // 1. Determine the key for the compatibility map.
+            const sortedKeys = [sign1Key, sign2Key].sort();
+            const pairKey = sortedKeys.join('-');
+            
+            // 2. Try to find a custom message for the pair
+            let result = compatibilityMessages[pairKey];
+
+            // 3. If no custom message, use the element-based fallback
+            if (!result) {
+                const sign1 = zodiacSigns.find(s => s.key === sign1Key);
+                const sign2 = zodiacSigns.find(s => s.key === sign2Key);
+                
+                const sortedElements = [sign1.element, sign2.element].sort();
+                const fallbackKey = sortedElements.join('-');
+                
+                if (sign1Key === sign2Key) {
+                    const element = sign1.element;
+                    result = { 
+                        level: `Iisa ang Vibe! ${element} Power!`, 
+                        message: `Pareho kayong ${element} sign! Sobrang strong ang connection, pero mag-ingat sa mga parehong weaknesses. Go for it!` 
+                    };
+                } else {
+                    result = compatibilityMessages[fallbackKey] || { 
+                        level: 'Mystery Vibe ❓', 
+                        message: 'Hindi pa nakikita ang connection. Pindutin ulit o subukan ang ibang signs!' 
+                    };
+                }
+            }
+            
+            // 4. Update the Crystal Ball UI (Animation)
+            clickPrompt.textContent = `Astro Vibe Matcher: ${sign1Key} vs ${sign2Key}`;
+
+            crystalBall.style.transform = 'scale(0.95)';
+            compatibilityLevel.style.opacity = '0';
+            compatibilityMessage.style.opacity = '0';
+            
+            setTimeout(() => {
+                // Set the text content
+                compatibilityLevel.textContent = result.level;
+                compatibilityMessage.textContent = result.message;
+                
+                // Adjust font size based on message length
+                compatibilityMessage.className = 'mt-2 px-2';
+                if (result.message.length > 80) {
+                    compatibilityMessage.classList.add('text-md');
+                } else if (result.message.length > 50) {
+                     compatibilityMessage.classList.add('text-lg');
+                } else {
+                    compatibilityMessage.classList.add('text-xl');
+                }
+                
+                compatibilityLevel.style.opacity = '1';
+                compatibilityMessage.style.opacity = '1';
+            }, 150);
+
+            setTimeout(() => {
+                 crystalBall.style.transform = 'scale(1.0)';
+            }, 300);
+        }
+
+        // Personality Guide Logic (Page 3)
+        window.displayPersonality = function(signKey) {
+            const data = personalityData[signKey];
+            const signLabel = zodiacSigns.find(s => s.key === signKey)?.label || signKey;
+
+            if (data) {
+                guideSignName.textContent = signLabel;
+                guidePersona.textContent = data.persona;
+                guideLoveVibe.textContent = data.loveVibe;
+                personalityResult.classList.remove('hidden');
+                guideHint.classList.add('hidden');
+            } else {
+                personalityResult.classList.add('hidden');
+                guideHint.textContent = 'Walang data para sa sign na iyan. Paki-pili ulit.';
+                guideHint.classList.remove('hidden');
+            }
+        }
+
+        // --- START APP ---
+        window.onload = function() {
+            initFirebase();
+            // Default active state for Compatibility nav button
+            navCompatibility.classList.add('nav-active');
+        }
+    </script>
+</body>
+</html>
